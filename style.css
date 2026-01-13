@@ -1,0 +1,155 @@
+/* Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Deep Obsidian Purple Background */
+body {
+    background-color: #0a0112; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Container Animation */
+main {
+    animation: slideUp 0.8s ease-out;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 40px;
+    color: #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    font-size: 2.5rem;
+}
+
+/* Widened Form Card */
+form {
+    padding: 50px;
+    border-radius: 24px;
+    background-color: #160426; 
+    /* Increased width for better input fit */
+    width: 100%;
+    max-width: 1100px; 
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal wide columns */
+    column-gap: 40px;
+    row-gap: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* Individual field containers */
+form div {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Ensures inputs fill the grid cell */
+}
+
+label {
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #d4af37;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Wide Inputs with Glow */
+input, select, textarea {
+    width: 100%; /* Makes inputs fill the 1fr column width */
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #240a3d;
+    border: 1px solid #3d1066;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #f9e27d;
+    background: #2d0d4d;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transform: scale(1.01); /* Subtle grow effect on focus */
+}
+
+/* Address and Button spanning full width */
+div:has(textarea), 
+div:has(#btn) {
+    grid-column: span 2;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* The Golden Glow Button */
+#btn {
+    background: linear-gradient(135deg, #b8860b 0%, #ffd700 50%, #b8860b 100%);
+    background-size: 200% auto;
+    border: none;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+    color: #0a0112;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.5s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#btn:hover {
+    background-position: right center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+    letter-spacing: 4px;
+}
+
+/* Validation Alerts */
+p {
+    margin-top: 6px;
+    color: #ff5e5e;
+    font-size: 0.8rem;
+    min-height: 1em;
+}
+
+/* Entrance Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    form {
+        grid-template-columns: 1fr; /* Stack on smaller screens */
+        padding: 30px;
+    }
+    div:has(textarea), div:has(#btn) {
+        grid-column: span 1;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+}
